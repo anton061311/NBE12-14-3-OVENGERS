@@ -20,9 +20,9 @@
 
 ## 🏗️ 시스템 아키텍처
 
-![CloudFront가 정적 콘텐츠는 S3로, /api/* 요청은 c7i-flex.large EC2의 Kotlin 앱으로 보내고, 앱은 같은 EC2의 Kafka(KRaft 단일 노드)에 Outbox 이벤트를 publish, consume하며 RDS MySQL을 쓰고 Toss Payments에 승인, 조회를 호출하고 웹훅을 받는 3차 AWS 아키텍처. NEW는 Kotlin 앱, Kafka, Toss Payments](docs/img/architecture.png)
+![CloudFront가 정적 프론트는 S3로, /api/* 요청은 c7i-flex.large EC2의 Spring Boot(Kotlin)로 보내고, 앱은 같은 EC2의 Kafka에 Outbox 이벤트를 주고받으며 RDS MySQL을 쓰고, 토스페이먼츠에 승인과 조회를, Gmail SMTP로 인증 메일을 보내는 3차 AWS 아키텍처. NEW는 Kotlin 앱, Kafka, 토스페이먼츠, Gmail SMTP](docs/img/architecture.png)
 
-배포 구조는 2차와 같습니다. 프론트는 정적 export로 S3에 올려 CloudFront로 서빙하고, `/api/*`만 EC2의 Spring Boot(Kotlin)로 넘깁니다. Kafka는 같은 EC2에서 docker compose로 띄웁니다. 그림의 NEW는 2차 발표(10/01) 이후 추가한 부분이고, Redis는 로컬에서 시험만 하고 도입하지 않았습니다. 계층별 상세는 [시스템 아키텍처](docs/architecture/system-architecture.md), 데이터 모델은 [ERD](docs/architecture/erd.md)에 있습니다.
+배포 구조는 2차와 같습니다. 프론트는 정적 export로 S3에 올려 CloudFront로 서빙하고, `/api/*`만 EC2의 Spring Boot(Kotlin)로 넘깁니다. Kafka는 같은 EC2에서 docker compose로 띄웁니다. 그림의 NEW는 2차 발표(10/01) 이후 추가한 부분(Kotlin 앱, Kafka, 토스페이먼츠, Gmail SMTP)이고, Redis는 로컬에서 시험만 하고 도입하지 않았습니다. 계층별 상세는 [시스템 아키텍처](docs/architecture/system-architecture.md), 데이터 모델은 [ERD](docs/architecture/erd.md)에 있습니다. 그림 원본은 [`architecture.excalidraw`](docs/img/architecture.excalidraw)입니다.
 
 ## 📡 주요 API
 
